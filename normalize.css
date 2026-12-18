@@ -1,0 +1,72 @@
+/* normalize.css — короткий сброс стилей, чтобы все браузеры показывали страницу одинаково */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  background-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Кнопки и поля наследуют шрифт страницы */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  -webkit-appearance: button;
+  appearance: button;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Убираем лишний «крестик» и отступы у type="search" в Safari/Chrome */
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/* Атрибут hidden должен всегда прятать элемент */
+[hidden] {
+  display: none !important;
+}
