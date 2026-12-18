@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Конвертер валют — учебный проект на чистом JavaScript и ExchangeRate-API">
+  <title>Конвертер валют — Currency Converter</title>
+
+  <!-- Иконка вкладки: встроенная SVG (монета и две стрелки обмена) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23fbbf24'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23b45309' stroke-width='3'/%3E%3Cpath d='M10 22h12l-4-4M54 42H42l4 4' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="normalize.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-labelledby="app-title">
+
+      <!-- Шапка: название + статус API -->
+      <header class="card__header">
+        <h1 id="app-title" class="card__title">Конвертер валют</h1>
+        <span id="api-status" class="status status--checking" role="status" aria-live="polite">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text">Checking API…</span>
+        </span>
+      </header>
+
+      <!-- Форма конвертации -->
+      <form id="convert-form" class="converter" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field__label">Сумма</span>
+          <input id="amount-input" class="field__input field__input--amount" type="text"
+                 inputmode="decimal" value="100" maxlength="15" enterkeyhint="done">
+        </label>
+
+        <div class="pair">
+          <label class="field">
+            <span class="field__label">Из</span>
+            <select id="from-select" class="field__input" disabled></select>
+          </label>
+
+          <button id="swap-button" class="swap" type="button" title="Поменять валюты местами"
+                  aria-label="Поменять валюты местами">⇄</button>
+
+          <label class="field">
+            <span class="field__label">В</span>
+            <select id="to-select" class="field__input" disabled></select>
+          </label>
+        </div>
+
+        <button id="convert-button" class="primary-button" type="submit" disabled>Конвертировать</button>
+      </form>
+
+      <!-- Сообщение об ошибке / предупреждение -->
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <!-- Индикатор загрузки -->
+      <div id="loader" class="loader" hidden>
+        <span class="loader__spinner" aria-hidden="true"></span>
+        <span>Загружаем курсы…</span>
+      </div>
+
+      <!-- Результат -->
+      <article id="result" class="result" hidden>
+        <div class="result__top">
+          <p id="result-from" class="result__from"></p>
+          <button id="favorite-button" class="icon-button" type="button"
+                  aria-pressed="false" title="Добавить пару в избранное">☆</button>
+        </div>
+        <p id="result-value" class="result__value"></p>
+        <p id="result-rate" class="result__rate"></p>
+
+        <div class="actions">
+          <button id="copy-button" class="button" type="button">Копировать</button>
+          <button id="refresh-button" class="button" type="button">Обновить курсы</button>
+        </div>
+        <p id="updated-at" class="result__updated"></p>
+      </article>
+
+      <!-- Избранные пары и история (заполняются из script.js) -->
+      <div id="favorites" class="chips" hidden></div>
+      <div id="history" class="history" hidden></div>
+    </section>
+
+    <p class="footer">
+      Курсы: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
