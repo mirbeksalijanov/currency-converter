@@ -12,6 +12,12 @@
 - **Макет в Figma (ПК и телефон):** https://www.figma.com/design/lo1sgfguU3Ipky1y44rLd0/
 - **Презентация проекта (Figma Slides):** https://www.figma.com/slides/IQJRw7rZvDOPDi6q0RkVTD/
 
+## Макет
+
+Тот же макет лежит в Figma (ссылка выше), здесь его векторная копия — [`design/mockup.svg`](design/mockup.svg):
+
+![Макет: экран для компьютера и для телефона](design/mockup.svg)
+
 ## Как запустить
 
 1. Скачайте все файлы в одну папку.
@@ -28,6 +34,9 @@
 | `normalize.css` | Сброс стилей браузера |
 | `style.css` | Дизайн, адаптивность (телефон и ПК), тёмная тема |
 | `script.js` | Вся логика: запрос к API, ошибки, кэш, localStorage, доп. функции |
+| `design/mockup.svg` | Макет интерфейса (ПК и телефон), копия из Figma |
+| `tests/test_currency.py` | Автотесты в браузере (Playwright) с подменой ответов API |
+| `.gitignore` | Не загружать в репозиторий скриншоты тестов и кэш Python |
 
 ## Как это работает
 
@@ -92,3 +101,13 @@
 Код проверен в Chromium через Playwright с подменой ответов API
 (успех, пустой ответ, 429, 500, таймаут, офлайн, работа по кэшу, запрет localStorage,
 экран телефона 360 px, тёмная тема). Все 37 проверок прошли, JS-ошибок в консоли нет.
+
+Запустить тесты самому (из папки проекта):
+
+```bash
+pip install playwright
+playwright install chromium
+python tests/test_currency.py
+```
+
+Скриншоты тестов сохраняются в `tests/screenshots/`.
